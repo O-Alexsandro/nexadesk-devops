@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NexaDesk</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>NexaDesk</h1>
+      <p>Frontend (SPA placeholder) - versão: <span id="v"></span></p>
+      <button id="ping">Ping API</button>
+      <pre id="out"></pre>
+    </div>
+    <script>
+      document.getElementById("v").textContent = (window.__BUILD_SHA__ || "dev");
+      document.getElementById("ping").onclick = async () => {
+        const out = document.getElementById("out");
+        out.textContent = "Chamando API...";
+        try {
+          const res = await fetch("/api/ping");
+          out.textContent = JSON.stringify(await res.json(), null, 2);
+        } catch (e) {
+          out.textContent = "Erro: " + e;
+        }
+      };
+    </script>
+  </body>
+</html>

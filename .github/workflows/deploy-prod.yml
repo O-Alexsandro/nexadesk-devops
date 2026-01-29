@@ -1,0 +1,35 @@
+name: CD - Deploy Production (manual promotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Git SHA (image tag) to promote to production"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  update-prod-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update prod image tags (kustomize)
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          for svc in api worker frontend; do
+            perl -0777 -i -pe "s|(name:\s*ghcr\.io/alexsandro-owner/nexadesk-${svc}\s*\n\s*newTag:\s*)\S+|$1$ENV{SHA}|g" environments/prod/kustomization.yaml
+          done
+
+      - name: Commit and push (GitOps trigger)
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add environments/prod/kustomization.yaml
+          git commit -m "chore(prod): promote images to $SHA" || echo "Nothing to commit"
+          git push

@@ -1,0 +1,13 @@
+{
+  "name": "nexadesk-worker",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/test.js"
+  },
+  "dependencies": {
+    "pino": "^9.3.2"
+  }
+}

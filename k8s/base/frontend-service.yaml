@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexadesk-frontend
+spec:
+  selector:
+    app: nexadesk-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
